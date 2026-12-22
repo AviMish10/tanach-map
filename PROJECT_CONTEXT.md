@@ -23,7 +23,7 @@ What this means in practice:
 
 ## Current status
 
-- v3 demo built as single HTML file (`src/index.html`)
+- v3 demo built as single HTML file (`index.html`)
 - Demo covers one chapter: מלכים ב פרק ב (Eliyahu and Elisha's farewell journey)
 - Avichai sent the demo to Netanel for boundary confirmation
 - Next: process Shoftim PDFs (~21 chapters) once Netanel confirms
@@ -106,7 +106,7 @@ Saved for future versions. Don't suggest these in v1:
 ## How to work on this project
 
 1. **Always read this file first** in a new Claude Code session.
-2. **Read `src/index.html`** to see current state of the demo.
+2. **Read `index.html`** to see current state of the demo.
 3. **Check `docs/` folder** for any newer design notes that may have updated decisions.
 4. When processing a new PDF:
    - Extract: locations + coords + per-chapter (verse, summary, quote, short description, characters, short insight)
