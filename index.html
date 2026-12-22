@@ -1446,12 +1446,16 @@ function rampColor(ramp, h) {
 }
 
 function isWater(h, lat, lng) {
-  // Lake surfaces vary by a few metres between zoom levels
-  if (h < -408 && lat < 31.8 && lat > 31.2) return true; // ים המלח
+  // ים המלח at about its ancient level: higher than today, with the southern basin filled
+  // (the looser limit in the south hides today's evaporation-pond walls)
+  if (h < (lat < 31.25 ? -383 : -389) && lat < 31.785 && lng > 35.33
+      && lat > 31.04 + 10 * Math.min(0.05, Math.abs(lng - 35.44)) ** 2) return true;
   if (h < -209 && lat > 32.705 && lat < 32.91 && lng > 35.5 && lng < 35.66) return true; // כינרת
   if (h > 0) return false;
-  // Open sea is at or below 0, but so is the dry Jordan valley
-  return lat < 29.6 || lng < 35.25 || (lat > 33.2 && lng < 36.3);
+  // Open sea is at or below 0, but so are dry valleys: the Jordan, the Arava, Qattara
+  if (lat < 30.7) return lat < 29.6 && lng > 32.2;     // ים סוף
+  if (lat < 32.4) return lng < 34.95;                  // הים הגדול
+  return lng < 35.25 || (lat > 33.2 && lng < 36.3);
 }
 
 function paintRelief(data, size, { x, y, z }) {
