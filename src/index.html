@@ -545,6 +545,7 @@
     text-align: center;
   }
   .text-verse-text { color: var(--ink); }
+  .text-verse-text .ketiv { color: var(--ink-light); font-size: 0.85em; }
   .text-not-loaded {
     text-align: center;
     padding: 60px 20px;
@@ -1205,6 +1206,7 @@
 <script src="../data/text/shmuel-a.js"></script>
 <script src="../data/text/shmuel-b.js"></script>
 <script src="../data/text/melachim-a.js"></script>
+<script src="../data/text/melachim-b.js"></script>
 <script>
 
 /* =============================================================
@@ -1770,6 +1772,7 @@ const BOOK_TEXT_KEY = {
   'שמואל א': 'shmuel-a',
   'שמואל ב': 'shmuel-b',
   'מלכים א': 'melachim-a',
+  'מלכים ב': 'melachim-b',
 };
 
 let readerState = { bookHebrew: null, bookKey: null, chapter: null, totalChapters: null };
@@ -1786,6 +1789,11 @@ function openTextReader(bookHebrew, chapterNum) {
   };
   renderTextReader();
   document.getElementById('text-reader').classList.add('open');
+}
+
+// Dim the ketiv (an unpointed word followed by its [qere]) so the qere reads naturally
+function formatVerse(v) {
+  return v.replace(/(?<![א-ת\u05b0-\u05bd\u05bf-\u05c7])([א-ת]+(?:[ ־][א-ת]+)*)([ ־])(?=\[)/g, '<span class="ketiv">$1</span>$2');
 }
 
 function renderTextReader() {
@@ -1817,7 +1825,7 @@ function renderTextReader() {
   body.innerHTML = verses.map((v, i) => `
     <div class="text-verse">
       <span class="text-verse-num">${i + 1}</span>
-      <span class="text-verse-text">${v}</span>
+      <span class="text-verse-text">${formatVerse(v)}</span>
     </div>
   `).join('');
   body.scrollTop = 0;
