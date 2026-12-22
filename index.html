@@ -348,95 +348,6 @@
     font-size: 11px;
   }
 
-  .character-card {
-    background: var(--cream);
-    border-radius: 8px;
-    padding: 8px 10px;
-    margin-bottom: 6px;
-  }
-  .character-card.expanded {
-    background: white;
-    border: 1px solid var(--gold);
-    box-shadow: var(--shadow-sm);
-  }
-  .character-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    padding: 4px 2px;
-  }
-  .character-name {
-    font-family: 'Frank Ruhl Libre', serif;
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--ink);
-  }
-  .character-count {
-    margin-right: auto;
-    background: var(--emerald);
-    color: white;
-    padding: 1px 8px;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 700;
-  }
-  .character-chevron {
-    color: var(--ink-light);
-    transition: transform 0.2s;
-  }
-  .character-card.expanded .character-chevron { transform: rotate(180deg); }
-  .character-journeys {
-    display: none;
-    flex-direction: column;
-    gap: 4px;
-    padding-top: 8px;
-    margin-top: 4px;
-    border-top: 1px dashed var(--cream-3);
-  }
-  .character-card.expanded .character-journeys { display: flex; }
-  .journey-toggle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12px;
-    transition: background 0.15s;
-  }
-  .journey-toggle:hover { background: var(--cream); }
-  .journey-toggle.active { background: linear-gradient(90deg, transparent 0%, rgba(212,165,44,0.15) 100%); }
-  .journey-color {
-    width: 12px;
-    height: 4px;
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-  .journey-name {
-    flex: 1;
-    color: var(--ink);
-  }
-  .journey-meta {
-    font-size: 10px;
-    color: var(--ink-light);
-  }
-  .journey-book-header {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--ink-light);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 10px 8px 3px;
-    border-top: 1px solid var(--sand);
-    margin-top: 4px;
-  }
-  .journey-book-header.first {
-    border-top: none;
-    margin-top: 0;
-    padding-top: 2px;
-  }
-
   /* ===== CHAPTER TEXT READER ===== */
   .read-chapter-btn {
     display: inline-flex;
@@ -497,8 +408,7 @@
   .text-reader-close:hover { background: rgba(255,255,255,0.3); }
   .text-reader-title {
     flex: 1;
-    font-size: 17px;
-    font-weight: 700;
+    font: 700 21px 'Frank Ruhl Libre', serif;
   }
   .text-reader-nav {
     display: flex;
@@ -540,18 +450,20 @@
 
   .text-verse {
     display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
-    line-height: 1.8;
-    font-size: 17px;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto 10px;
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 21px;
+    line-height: 1.75;
   }
   .text-verse-num {
-    color: var(--gold);
-    font-size: 11px;
-    font-weight: 700;
-    min-width: 22px;
-    padding-top: 4px;
+    min-width: 26px;
+    padding-top: 7px;
     flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--burgundy);
     text-align: center;
   }
   .text-verse-text { color: var(--ink); }
@@ -853,52 +765,123 @@
     cursor: pointer;
   }
 
-  /* ===== JOURNEY LEGEND (bottom) ===== */
-  .journey-legend {
+  /* ===== JOURNEY PLAYER ===== */
+  .journey-player {
     position: absolute;
-    bottom: 44px;
+    bottom: 26px;
     right: 12px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: var(--shadow-md);
-    padding: 10px 14px;
-    max-width: 280px;
+    width: 370px;
     z-index: 700;
-    border: 1px solid var(--cream-2);
     display: none;
+    background: #fffdf8;
+    border-radius: 14px;
+    border-top: 5px solid var(--journey);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
   }
-  .journey-legend.visible { display: block; }
-  .journey-legend-title {
-    font-family: 'Frank Ruhl Libre', serif;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--gold);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
+  .journey-player.visible { display: block; }
+  .player-head { display: flex; align-items: flex-start; gap: 6px; padding: 11px 16px 0 10px; }
+  .player-title {
+    flex: 1;
+    font: 700 18px/1.2 'Frank Ruhl Libre', serif;
+    color: var(--ink);
   }
-  .journey-legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    margin-top: 4px;
-  }
-  .journey-legend-item span { flex: 1; }
-  .journey-legend-btn {
+  .player-title small { display: block; margin-top: 3px; font: 400 13px/1.3 'Assistant', sans-serif; color: var(--ink-light); }
+  .player-icon-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    margin-top: -5px;
     background: none;
     border: none;
-    min-width: 32px;
-    min-height: 32px;
+    border-radius: 8px;
+    color: var(--ink-soft);
+    font: 600 13px 'Assistant', sans-serif;
+    cursor: pointer;
+  }
+  .player-icon-btn:hover { background: var(--cream-2); }
+  .player-stop { padding: 8px 16px 0; }
+  .player-stop-name { font: 700 16px/1.3 'Frank Ruhl Libre', serif; color: var(--journey); }
+  .player-stop-text {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .player-more {
+    margin-top: 2px;
+    padding: 4px 0;
+    background: none;
+    border: none;
     color: var(--emerald);
+    font: 700 13px 'Assistant', sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .player-nav { display: flex; align-items: center; gap: 10px; padding: 8px 12px 12px; }
+  .player-btn {
+    min-height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 100px;
+    background: var(--emerald);
+    color: white;
+    font: 700 14px 'Assistant', sans-serif;
+    cursor: pointer;
+  }
+  .player-btn.quiet { background: var(--cream-2); color: var(--ink); }
+  .player-btn:disabled { opacity: 0.35; cursor: default; }
+  .player-dots { flex: 1; display: flex; justify-content: center; gap: 5px; }
+  .player-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--cream-3); }
+  .player-dots i.done { background: var(--journey); }
+  .player-others { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px; }
+  .player-other {
+    padding: 5px 11px;
+    border: 1.5px solid var(--journey);
+    border-radius: 100px;
+    background: none;
+    color: var(--ink);
     font: 600 12px 'Assistant', sans-serif;
     cursor: pointer;
   }
-  .journey-legend-line {
-    width: 24px;
-    height: 3px;
-    border-radius: 2px;
+
+  /* Journey list in the drawer */
+  .journey-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px 18px 10px 12px;
+    background: var(--cream);
+    border: 1px solid var(--cream-2);
+    border-radius: 10px;
+    text-align: right;
+    font-family: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
+  .journey-item::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 6px; background: var(--journey); }
+  .journey-item:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); }
+  .journey-item.active { background: white; border-color: var(--journey); }
+  .journey-item-name { font: 700 16px/1.25 'Frank Ruhl Libre', serif; color: var(--ink); }
+  .journey-item-sub { margin-top: 2px; font-size: 13px; color: var(--ink-soft); }
+  .journey-item-meta { margin-top: 4px; font-size: 12px; color: var(--ink-light); }
+  .book-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 8px;
+    font: 700 15px 'Frank Ruhl Libre', serif;
+    color: var(--burgundy-dark);
+  }
+  .book-heading::after { content: ''; flex: 1; height: 1px; background: var(--cream-3); }
+  .place-panel-body .book-heading { margin: 16px 18px 4px; }
 
   /* ===== MAP ===== */
   #map {
@@ -906,40 +889,103 @@
     z-index: 0; /* keeps Leaflet's own controls below the panels */
     height: 100%;
     width: 100%;
-    background: #c5d8b4;
+    background: #a9c6c9;
   }
+
+  .leaflet-container { font-family: 'Assistant', sans-serif; }
 
   /* PINS — by category */
   .pin-marker {
+    --size: 25px;
     position: relative;
-    width: 32px;
-    height: 40px;
+    width: var(--size);
+    height: calc(var(--size) * 1.2);
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.3s;
+    transform-origin: 50% 100%;
   }
-  .pin-marker:hover { transform: scale(1.15) translateY(-2px); }
-  .pin-marker.active { transform: scale(1.25) translateY(-3px); }
+  .pin-marker.major { --size: 32px; }
+  .pin-marker:hover { transform: scale(1.12); }
+  .pin-marker.active { transform: scale(1.35); }
   .pin-shape {
-    width: 32px;
-    height: 32px;
+    width: var(--size);
+    height: var(--size);
     border-radius: 50% 50% 50% 0;
     transform: rotate(-45deg);
-    border: 2.5px solid white;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    border: 2px solid #fffaf0;
+    box-shadow: -2px 2px 5px rgba(50, 35, 15, 0.4);
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .pin-marker.active .pin-shape {
-    box-shadow: 0 0 0 4px rgba(212, 165, 44, 0.5), 0 6px 18px rgba(0, 0, 0, 0.45);
-  }
+  .pin-marker.active .pin-shape { box-shadow: 0 0 0 3px var(--gold), -2px 3px 8px rgba(50, 35, 15, 0.5); }
   .pin-symbol {
     transform: rotate(45deg);
     color: white;
-    font-size: 14px;
+    font-size: calc(var(--size) * 0.44);
     line-height: 1;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   }
+  .pin-label {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 1px;
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #3a2a14;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 0 3px #fbf3df, 0 0 3px #fbf3df, 0 0 5px #fbf3df, 1px 1px 2px #fbf3df, -1px -1px 2px #fbf3df;
+    visibility: hidden; /* declutterLabels() reveals the ones that fit */
+  }
+  .pin-marker.major .pin-label { font-size: 16px; }
+  .pin-label.fits { visibility: visible; }
+
+  /* Region and sea names on the atlas map */
+  .region-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 500;
+    font-size: 19px;
+    letter-spacing: 5px;
+    color: rgba(92, 62, 28, 0.62);
+    white-space: nowrap;
+  }
+  .region-label.sea { color: rgba(31, 88, 105, 0.8); font-style: italic; letter-spacing: 2px; font-size: 16px; }
+
+  /* Journey stops */
+  .stop-marker { position: relative; width: 30px; height: 30px; cursor: pointer; transition: transform 0.25s; }
+  .stop-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2.5px solid #fffaf0;
+    background: var(--journey);
+    color: white;
+    box-shadow: 0 2px 6px rgba(50, 35, 15, 0.45);
+    font: 700 14px 'Assistant', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stop-marker.double .stop-dot { font-size: 11px; }
+  .stop-marker.current { transform: scale(1.3); }
+  .stop-marker.current .stop-dot { box-shadow: 0 0 0 4px rgba(212, 165, 44, 0.75), 0 3px 10px rgba(50, 35, 15, 0.5); }
+  .journey-arrow { color: var(--journey); }
+  .journey-arrow svg { display: block; width: 18px; height: 18px; stroke: #fffaf0; stroke-width: 1.5; }
+  .journey-flow { animation: journey-flow 1.6s linear infinite; }
+  @keyframes journey-flow { to { stroke-dashoffset: -18; } }
+  @media (prefers-reduced-motion: reduce) { .journey-flow { animation: none; } }
+
+  /* With a journey on, everything else steps back */
+  .journey-mode .pin-marker, .journey-mode .cluster-badge { opacity: 0.35; }
+  .journey-mode .pin-marker.active { opacity: 1; }
 
   /* category colors */
   .pin-city      { background: linear-gradient(135deg, #c84a3a 0%, #8b2620 100%); }
@@ -1040,27 +1086,6 @@
     100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
   }
 
-  /* Journey-stop badge (number) — overlays the pin when in a journey */
-  .pin-stop-number {
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    background: var(--gold);
-    color: var(--ink);
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Frank Ruhl Libre', serif;
-    font-weight: 800;
-    font-size: 12px;
-    border: 2px solid white;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    z-index: 2;
-  }
-
   /* Leaflet popup */
   .leaflet-popup-content-wrapper {
     background: white;
@@ -1091,16 +1116,20 @@
   .leaflet-control-attribution { font-size: 10px; }
 
   /* Cluster styles */
-  .marker-cluster {
-    background: rgba(212, 165, 44, 0.4) !important;
-  }
-  .marker-cluster div {
-    background: linear-gradient(135deg, var(--gold) 0%, var(--amber) 100%) !important;
-    color: var(--emerald-dark) !important;
-    font-family: 'Frank Ruhl Libre', serif !important;
-    font-weight: 800 !important;
-    border: 2px solid white !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
+  .cluster-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fffaf0;
+    color: var(--emerald-dark);
+    border: 2px solid var(--emerald);
+    outline: 1px solid rgba(255, 250, 240, 0.9);
+    box-shadow: 0 2px 6px rgba(50, 35, 15, 0.35);
+    font: 700 14px 'Assistant', sans-serif;
+    transition: opacity 0.3s;
   }
 
   .only-mobile { display: none; }
@@ -1125,7 +1154,7 @@
       width: calc(100% - 16px);
       max-height: calc(100% - 116px);
     }
-    .check-item, .journey-toggle { min-height: 40px; font-size: 14px; }
+    .check-item { min-height: 40px; font-size: 14px; }
 
     /* Place panel becomes a bottom sheet */
     .place-panel {
@@ -1144,7 +1173,11 @@
     .chapter-card-summary, .chapter-insight, .chapter-quote { font-size: 14px; }
     .place-panel-body { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 
-    .journey-legend { left: 62px; right: 8px; bottom: 74px; max-width: none; max-height: 30%; overflow-y: auto; }
+    .journey-player { right: 0; left: 0; bottom: 0; width: auto; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    .journey-mode .leaflet-bottom { bottom: var(--player-height, 0px); }
+    .journey-mode .leaflet-control-attribution, .journey-mode .leaflet-control-scale { margin-bottom: 4px; }
+    .journey-mode ~ .nearby-chip { display: none; }
+    .region-label { font-size: 16px; letter-spacing: 3px; }
     .leaflet-control-zoom { display: none; } /* pinch to zoom */
   }
 </style>
@@ -1173,7 +1206,7 @@
   <!-- Filter drawer -->
   <div class="drawer" id="drawer">
     <div class="drawer-header">
-      <div class="drawer-title">סינון ושכבות</div>
+      <div class="drawer-title" id="drawer-title"></div>
       <button class="drawer-close" id="drawer-close" aria-label="סגירה">×</button>
     </div>
     <div class="drawer-body" id="drawer-body"></div>
@@ -1193,8 +1226,6 @@
     <div class="text-reader-body" id="text-reader-body"></div>
   </div>
 
-  <!-- Appears once the user's position is known -->
-  <button class="nearby-chip" id="nearby-chip">מה יש לידי?</button>
   <div class="toast" id="toast" role="status"></div>
 
   <!-- Place panel -->
@@ -1202,13 +1233,13 @@
     <div id="place-panel-content"></div>
   </div>
 
-  <!-- Journey legend -->
-  <div class="journey-legend" id="journey-legend">
-    <div class="journey-legend-title">מסעות מוצגים</div>
-    <div id="journey-legend-items"></div>
-  </div>
-
   <div id="map"></div>
+
+  <!-- Walks through the active journey, stop by stop -->
+  <section class="journey-player" id="journey-player" aria-label="מסע"></section>
+
+  <!-- Appears once the user's position is known -->
+  <button class="nearby-chip" id="nearby-chip">מה יש לידי?</button>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1352,13 +1383,16 @@
 const state = {
   categoryFilters: new Set(Object.keys(CATEGORIES)), // all on by default
   activeJourneys: new Set(),
+  focusJourney: null, // the active journey shown in the player
+  step: -1,           // its current stop; -1 = overview
+  drawerView: 'filters',
+  journeyCharacter: null, // limits the journey list to one character
   bookFilters: new Set(Object.values(CHAPTERS).map(c => c.book)), // all on by default
   selectedLocationId: null,
   drawerOpen: false,
   placePanelOpen: false,
   nearbyOpen: false,
   openCards: new Set(), // chapter ids expanded in the place panel
-  expandedCharacter: null,
 };
 
 /* =============================================================
@@ -1373,6 +1407,116 @@ const map = L.map('map', {
 // Scale bar
 L.control.scale({ position: 'bottomright', imperial: false, maxWidth: 120 }).addTo(map);
 
+/* The atlas map: relief drawn in the browser from open elevation data.
+   Terrarium tiles encode height in metres as R*256 + G + B/256 - 32768. */
+const AtlasLayer = L.GridLayer.extend({
+  createTile(coords, done) {
+    const size = 256;
+    const canvas = L.DomUtil.create('canvas', '');
+    canvas.width = canvas.height = size;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      const pixels = ctx.getImageData(0, 0, size, size);
+      paintRelief(pixels.data, size, coords);
+      ctx.putImageData(pixels, 0, 0);
+      done(null, canvas);
+    };
+    img.onerror = () => done(new Error('elevation tile unavailable'), canvas);
+    img.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${coords.z}/${coords.x}/${coords.y}.png`;
+    return canvas;
+  },
+});
+
+// [height, colour] stops for the fertile north and the arid south
+const GREEN_RAMP = [[-430, 226, 212, 170], [-150, 222, 217, 172], [0, 214, 219, 176], [250, 221, 220, 174], [600, 231, 216, 168], [1000, 219, 192, 143], [1700, 200, 166, 122], [2800, 244, 238, 226]];
+const ARID_RAMP  = [[-430, 232, 210, 168], [0, 238, 221, 180], [500, 234, 209, 161], [1000, 219, 184, 136], [1700, 196, 155, 112], [2800, 236, 222, 200]];
+
+function rampColor(ramp, h) {
+  if (h <= ramp[0][0]) return ramp[0].slice(1);
+  for (let i = 1; i < ramp.length; i++) {
+    if (h <= ramp[i][0]) {
+      const a = ramp[i - 1], b = ramp[i], t = (h - a[0]) / (b[0] - a[0]);
+      return [1, 2, 3].map(k => a[k] + (b[k] - a[k]) * t);
+    }
+  }
+  return ramp[ramp.length - 1].slice(1);
+}
+
+function isWater(h, lat, lng) {
+  // Lake surfaces vary by a few metres between zoom levels
+  if (h < -408 && lat < 31.8 && lat > 31.2) return true; // ים המלח
+  if (h < -209 && lat > 32.705 && lat < 32.91 && lng > 35.5 && lng < 35.66) return true; // כינרת
+  if (h > 0) return false;
+  // Open sea is at or below 0, but so is the dry Jordan valley
+  return lat < 29.6 || lng < 35.25 || (lat > 33.2 && lng < 36.3);
+}
+
+function paintRelief(data, size, { x, y, z }) {
+  const world = 2 ** z;
+  const height = new Float32Array(size * size);
+  for (let i = 0; i < height.length; i++) {
+    height[i] = data[i * 4] * 256 + data[i * 4 + 1] + data[i * 4 + 2] / 256 - 32768;
+  }
+  for (let row = 0; row < size; row++) {
+    const lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + row / size) / world))) * 180 / Math.PI;
+    const metres = 156543 * Math.cos(lat * Math.PI / 180) / world;
+    const relief = 1.3 * Math.max(1, 1 + (11 - z) * 0.6) / metres; // exaggerate more when zoomed out
+    const fertile = Math.min(1, Math.max(0, (lat - 31.1) / 0.9));
+    const up = row ? row - 1 : 0, down = row < size - 1 ? row + 1 : row;
+    for (let col = 0; col < size; col++) {
+      const i = row * size + col, h = height[i], lng = (x + col / size) / world * 360 - 180;
+      let rgb;
+      if (isWater(h, lat, lng)) {
+        rgb = [169, 198, 201];
+      } else {
+        const west = col ? col - 1 : 0, east = col < size - 1 ? col + 1 : col;
+        const dx = (height[row * size + east] - height[row * size + west]) / (east - west) * relief;
+        const dy = (height[down * size + col] - height[up * size + col]) / (down - up) * relief;
+        // Light from the north-west
+        const light = (0.5 * dx + 0.5 * dy + 0.707) / Math.sqrt(dx * dx + dy * dy + 1) / 0.707;
+        const shade = Math.min(1.13, Math.max(0.55, 0.45 + 0.55 * light));
+        const g = rampColor(GREEN_RAMP, h), a = rampColor(ARID_RAMP, h);
+        rgb = g.map((v, k) => (a[k] + (v - a[k]) * fertile) * shade);
+      }
+      data[i * 4] = rgb[0]; data[i * 4 + 1] = rgb[1]; data[i * 4 + 2] = rgb[2]; data[i * 4 + 3] = 255;
+    }
+  }
+}
+
+const atlasLayer = new AtlasLayer({
+  attribution: 'תבליט: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Tilezen, SRTM, GMTED2010, ETOPO1</a>',
+  maxNativeZoom: 13,
+  maxZoom: 20,
+});
+
+// Ancient regions, shown on the atlas map only: [name, lat, lng, min zoom, max zoom, kind]
+const REGIONS = [
+  ['הים הגדול', 32.05, 34.3, 7, 11, 'sea'], ['ים המלח', 31.5, 35.48, 8.5, 12, 'sea'], ['ים כנרת', 32.82, 35.59, 9, 13, 'sea'],
+  ['הגליל', 32.95, 35.36, 8, 10.5], ['עמק יזרעאל', 32.63, 35.27, 9, 11.5], ['הר אפרים', 32.1, 35.2, 8, 10.5],
+  ['הר יהודה', 31.5, 35.06, 8, 10.5], ['השפלה', 31.65, 34.88, 9.5, 11.5], ['פלשת', 31.62, 34.58, 8, 10.5],
+  ['הנגב', 31.05, 34.8, 7, 10.5], ['מדבר יהודה', 31.55, 35.31, 9.5, 11.5], ['הגלעד', 32.3, 35.8, 7.5, 10.5],
+  ['הבשן', 32.9, 36.05, 7.5, 10.5], ['עמון', 31.95, 36.05, 7.5, 10.5], ['מואב', 31.35, 35.75, 7.5, 10.5],
+  ['אדום', 30.6, 35.55, 7, 10.5], ['ארם', 33.5, 36.5, 7, 10.5], ['צור וצידון', 33.35, 35.42, 8, 10.5],
+];
+map.createPane('regions').style.zIndex = 250;
+map.getPane('regions').style.pointerEvents = 'none';
+const regionLayer = L.layerGroup();
+function renderRegions() {
+  regionLayer.clearLayers();
+  if (!map.hasLayer(atlasLayer)) return;
+  const zoom = map.getZoom();
+  REGIONS.filter(([, , , min, max]) => zoom >= min && zoom <= max).forEach(([name, lat, lng, , , kind]) => {
+    L.marker([lat, lng], {
+      pane: 'regions', interactive: false, keyboard: false,
+      icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="region-label ${kind || ''}">${name}</div>` }),
+    }).addTo(regionLayer);
+  });
+}
+regionLayer.addTo(map);
+
 const googleHeLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=iw&x={x}&y={y}&z={z}', {
   attribution: '&copy; Google Maps',
   maxZoom: 20,
@@ -1385,12 +1529,19 @@ const ihmLayer = L.tileLayer('https://israelhiking.osm.org.il/Hebrew/Tiles/{z}/{
 
 const isMobile = () => window.matchMedia('(max-width: 800px)').matches;
 
+const BASE_LAYERS = { 'אטלס': atlasLayer, 'כבישים': googleHeLayer, 'שבילים': ihmLayer };
+let savedLayer = null;
+try { savedLayer = localStorage.getItem('baseLayer'); } catch {}
+(BASE_LAYERS[savedLayer] || atlasLayer).addTo(map);
+map.on('baselayerchange', e => {
+  try { localStorage.setItem('baseLayer', e.name); } catch {}
+  renderRegions();
+});
+map.on('zoomend', renderRegions);
+renderRegions();
+
 // Bottom-left controls stack upward: first added sits lowest
-googleHeLayer.addTo(map);
-L.control.layers({
-  'מפה רגילה': googleHeLayer,
-  'מפה טופוגרפית': ihmLayer
-}, null, { position: 'bottomleft' }).addTo(map);
+L.control.layers(BASE_LAYERS, null, { position: 'bottomleft' }).addTo(map);
 L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
 function addMapButton(id, title, svg, onClick) {
@@ -1410,12 +1561,13 @@ addMapButton('reset-view-btn', 'חזרה לתצוגת ישראל', svgIcon('<pat
 addMapButton('locate-btn', 'המיקום שלי', svgIcon('<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'),
   () => locateMe());
 
-// Centre a point in the part of the map that the place panel leaves visible
+// Centre a point in the part of the map that the open panel leaves visible
 function flyToVisible(coords, zoom) {
   const panel = document.getElementById('place-panel');
+  const sheet = state.placePanelOpen ? panel : document.getElementById('journey-player');
   const offset = isMobile()
-    ? L.point(0, panel.offsetHeight / 2 - 50)
-    : L.point(-panel.offsetWidth / 2, 0);
+    ? L.point(0, sheet.offsetHeight / 2 - 50)
+    : L.point(state.placePanelOpen ? -panel.offsetWidth / 2 : 0, 0);
   map.flyTo(map.unproject(map.project(coords, zoom).add(offset), zoom), zoom, { duration: 0.6 });
 }
 
@@ -1433,12 +1585,15 @@ function showToast(msg, ms = 3000) {
 const markerCluster = L.markerClusterGroup({
   maxClusterRadius: 40,
   showCoverageOnHover: false,
-  disableClusteringAtZoom: 11
+  disableClusteringAtZoom: 11,
+  iconCreateFunction: cluster => L.divIcon({
+    className: '', iconSize: [32, 32], html: `<div class="cluster-badge">${cluster.getChildCount()}</div>`,
+  }),
 });
 map.addLayer(markerCluster);
 
 const markers = {}; // locationId -> marker
-const journeyLines = {}; // journeyId -> polyline
+const journeyLayer = L.layerGroup().addTo(map); // routes and numbered stops
 
 function toHebrewNumeral(n) {
   const ones    = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
@@ -1487,33 +1642,25 @@ function journeysForLocation(locId) {
     .map(([id, j]) => ({ id, journey: j }));
 }
 
-function getStopNumberForLocation(locId) {
-  // If any active journey passes through this location, return its order #
-  for (const jid of state.activeJourneys) {
-    const journey = JOURNEYS[jid];
-    const stop = journey.stops.find(s => s.locationId === locId);
-    if (stop) return stop.order;
-  }
-  return null;
-}
+const byBookAndChapter = (a, b) =>
+  (BOOK_ORDER[a.chapter.book] ?? 99) - (BOOK_ORDER[b.chapter.book] ?? 99) || a.chapter.num - b.chapter.num;
 
-function makePinIcon(locId, isActive = false) {
+function makePinIcon(locId) {
   const loc = LOCATIONS[locId];
-  const cat = CATEGORIES[loc.category];
-  const stopNum = getStopNumberForLocation(locId);
+  const major = chaptersForLocation(locId).length >= 6;
+  const size = major ? 32 : 25;
   return L.divIcon({
-    className: 'pin-wrapper',
+    className: '',
     html: `
-      <div class="pin-marker ${isActive ? 'active' : ''}" data-loc="${locId}">
+      <div class="pin-marker ${major ? 'major' : ''} ${locId === state.selectedLocationId ? 'active' : ''}" data-loc="${locId}">
         <div class="pin-shape pin-${loc.category}">
-          <span class="pin-symbol">${cat.symbol}</span>
+          <span class="pin-symbol">${CATEGORIES[loc.category].symbol}</span>
         </div>
-        ${stopNum ? `<div class="pin-stop-number">${stopNum}</div>` : ''}
+        <div class="pin-label">${loc.name}</div>
       </div>
     `,
-    iconSize: [32, 40],
-    iconAnchor: [16, 36],
-    popupAnchor: [0, -32]
+    iconSize: [size, size * 1.2],
+    iconAnchor: [size / 2, size * 1.2],
   });
 }
 
@@ -1521,73 +1668,194 @@ function renderPins() {
   markerCluster.clearLayers();
   Object.keys(markers).forEach(k => delete markers[k]);
 
-  // Visible locations = those matching category + book filters
+  // Stops of an active journey have their own numbered markers
+  const onJourney = new Set([...state.activeJourneys].flatMap(jid => JOURNEYS[jid].stops.map(s => s.locationId)));
+
   Object.entries(LOCATIONS).forEach(([locId, loc]) => {
+    if (onJourney.has(locId)) return;
     if (!state.categoryFilters.has(loc.category)) return;
     if (!locationMatchesBookFilter(locId)) return;
-    const icon = makePinIcon(locId, locId === state.selectedLocationId);
-    const marker = L.marker(loc.coords, { icon });
-    const chapters = chaptersForLocation(locId);
-    marker.bindPopup(`
-      <div class="popup-name">${loc.name}</div>
-      <div class="popup-meta">${CATEGORIES[loc.category].label}</div>
-    `, { offset: [0, -10] });
+    const marker = L.marker(loc.coords, { icon: makePinIcon(locId), title: loc.name });
     marker.on('click', () => selectLocation(locId));
     markers[locId] = marker;
-    markerCluster.addLayer(marker);
   });
+  markerCluster.addLayers(Object.values(markers));
+  scheduleDeclutter();
+}
+
+// Redraw one pin after it is selected or released
+function refreshPin(locId) {
+  if (markers[locId]) markers[locId].setIcon(makePinIcon(locId)).setZIndexOffset(locId === state.selectedLocationId ? 1000 : 0);
+  scheduleDeclutter();
+}
+
+/* Show each name only where it covers neither a pin nor a more important name */
+function declutterLabels() {
+  const pins = [...document.querySelectorAll('#map .pin-marker, #map .stop-marker')];
+  const journeyMode = state.activeJourneys.size > 0;
+  const boxes = pins.map(el => el.firstElementChild.getBoundingClientRect());
+  // Faded pins may sit under a stop's name
+  if (journeyMode) boxes.forEach((_, i) => { if (!pins[i].matches('.stop-marker')) boxes[i] = { left: 0, right: 0, top: 0, bottom: 0 }; });
+  else document.querySelectorAll('#map .cluster-badge').forEach(el => boxes.push(el.getBoundingClientRect()));
+  const hits = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom - 3 && a.bottom > b.top;
+  const rank = el => el.matches('.active, .current') ? 1000
+    : el.matches('.stop-marker') ? 500 : chaptersForLocation(el.dataset.loc).length;
+  const taken = [];
+  pins.map((el, i) => ({ el, i, rank: rank(el) })).sort((a, b) => b.rank - a.rank).forEach(({ el, i, rank }) => {
+    const label = el.querySelector('.pin-label');
+    const box = label.getBoundingClientRect();
+    const wanted = rank >= 500 || (!journeyMode && map.getZoom() >= 9);
+    const fits = wanted && (rank === 1000 || !boxes.some((b, k) => k !== i && hits(box, b))) && !taken.some(b => hits(box, b));
+    label.classList.toggle('fits', fits);
+    if (fits) taken.push(box);
+  });
+}
+let declutterTimer;
+function scheduleDeclutter() {
+  clearTimeout(declutterTimer);
+  declutterTimer = setTimeout(declutterLabels, 260); // after pin and cluster animations
+}
+map.on('zoomend moveend', scheduleDeclutter);
+document.fonts.ready.then(scheduleDeclutter);
+
+/* =============================================================
+   JOURNEYS ON THE MAP
+   ============================================================= */
+const orderedStops = jid => [...JOURNEYS[jid].stops].sort((a, b) => a.order - b.order);
+
+// A gentle arc between two places, so there-and-back routes don't overlap
+function arcBetween(from, to) {
+  const a = map.project(from, 10), b = map.project(to, 10);
+  const mid = a.add(b).divideBy(2);
+  const ctrl = L.point(mid.x + (b.y - a.y) * 0.16, mid.y - (b.x - a.x) * 0.16);
+  const points = [];
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24, u = 1 - t;
+    points.push(map.unproject(L.point(
+      u * u * a.x + 2 * u * t * ctrl.x + t * t * b.x,
+      u * u * a.y + 2 * u * t * ctrl.y + t * t * b.y), 10));
+  }
+  return { points, middle: points[12], angle: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI };
 }
 
 function renderJourneys() {
-  // Remove all existing journey lines
-  Object.values(journeyLines).forEach(line => map.removeLayer(line));
-  Object.keys(journeyLines).forEach(k => delete journeyLines[k]);
+  journeyLayer.clearLayers();
+  document.getElementById('map').classList.toggle('journey-mode', state.activeJourneys.size > 0);
 
-  // Draw active journeys
-  state.activeJourneys.forEach(jid => {
-    const journey = JOURNEYS[jid];
-    const coords = journey.stops
-      .sort((a, b) => a.order - b.order)
-      .map(s => LOCATIONS[s.locationId].coords);
-    if (coords.length > 1) {
-      const line = L.polyline(coords, {
-        color: journey.color,
-        weight: 3.5,
-        opacity: 0.75,
-        dashArray: '10, 7',
-        lineCap: 'round',
-        lineJoin: 'round'
-      }).addTo(map);
-      journeyLines[jid] = line;
-    }
+  // The focused journey goes last, so it is drawn on top
+  const ids = [...state.activeJourneys].sort((a, b) => (a === state.focusJourney) - (b === state.focusJourney));
+  ids.forEach(jid => {
+    const { color } = JOURNEYS[jid];
+    const stops = orderedStops(jid);
+    const focused = jid === state.focusJourney;
+    const legs = stops.slice(1).map((s, i) => arcBetween(LOCATIONS[stops[i].locationId].coords, LOCATIONS[s.locationId].coords));
+    const route = legs.flatMap(l => l.points);
+    const line = opts => L.polyline(route, { lineCap: 'round', lineJoin: 'round', interactive: false, ...opts }).addTo(journeyLayer);
+    line({ color: '#fffaf0', weight: 8, opacity: focused ? 0.85 : 0.5 });
+    line({ color, weight: 4, opacity: focused ? 1 : 0.5 });
+    if (focused) line({ color: '#fffaf0', weight: 1.5, opacity: 0.9, dashArray: '4 14', className: 'journey-flow' });
+
+    legs.forEach(leg => L.marker(leg.middle, {
+      interactive: false, keyboard: false,
+      icon: L.divIcon({
+        className: '', iconSize: [18, 18],
+        html: `<div class="journey-arrow" style="--journey:${color};transform:rotate(${leg.angle}deg);opacity:${focused ? 1 : 0.5}"><svg viewBox="0 0 18 18"><path fill="currentColor" d="M3 2l13 7-13 7 3.5-7z"/></svg></div>`,
+      }),
+    }).addTo(journeyLayer));
+
+    // A place visited twice gets one marker with both numbers
+    const numbers = {};
+    stops.forEach((s, i) => (numbers[s.locationId] ||= []).push(i + 1));
+    Object.entries(numbers).forEach(([locId, nums]) => {
+      const current = focused && stops[state.step]?.locationId === locId;
+      L.marker(LOCATIONS[locId].coords, {
+        title: LOCATIONS[locId].name,
+        zIndexOffset: current ? 2000 : focused ? 1000 : 500,
+        icon: L.divIcon({
+          className: '', iconSize: [30, 30],
+          html: `<div class="stop-marker ${current ? 'current' : ''} ${nums.length > 1 ? 'double' : ''}" data-loc="${locId}" style="--journey:${color}">
+            <div class="stop-dot">${nums.join('·')}</div><div class="pin-label">${LOCATIONS[locId].name}</div></div>`,
+        }),
+      }).on('click', () => {
+        if (state.focusJourney !== jid) state.focusJourney = jid;
+        goToStop(nums[0] - 1);
+      }).addTo(journeyLayer);
+    });
   });
 
-  renderJourneyLegend();
-  renderPins(); // refresh pin numbers
+  renderPlayer();
+  renderPins();
 }
 
-function renderJourneyLegend() {
-  const legend = document.getElementById('journey-legend');
-  const items = document.getElementById('journey-legend-items');
-  if (!state.activeJourneys.size) {
-    legend.classList.remove('visible');
-    return;
-  }
-  legend.classList.add('visible');
-  items.innerHTML = Array.from(state.activeJourneys).map(jid => {
-    const j = JOURNEYS[jid];
-    return `
-      <div class="journey-legend-item">
-        <div class="journey-legend-line" style="background:${j.color}"></div>
-        <span>${j.name}</span>
-        <button class="journey-legend-btn" data-share="${jid}">שיתוף</button>
-        <button class="journey-legend-btn" data-remove="${jid}" aria-label="הסרת המסע">✕</button>
-      </div>
-    `;
-  }).join('');
-  items.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', () =>
-    shareLink({ journey: b.dataset.share }, JOURNEYS[b.dataset.share].name)));
-  items.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => toggleJourney(b.dataset.remove)));
+// What happened at a stop: from the journey's own chapter, or the nearest one in the same book
+function stopStory(jid, locId) {
+  const home = CHAPTERS[JOURNEYS[jid].chapterId];
+  return chaptersForLocation(locId)
+    .filter(c => home && c.chapter.book === home.book)
+    .sort((a, b) => Math.abs(a.chapter.num - home.num) - Math.abs(b.chapter.num - home.num))[0];
+}
+
+const splitName = name => { const i = name.indexOf(' — '); return i < 0 ? [name, ''] : [name.slice(0, i), name.slice(i + 3)]; };
+
+function renderPlayer() {
+  const player = document.getElementById('journey-player');
+  const jid = state.focusJourney;
+  player.classList.toggle('visible', !!jid);
+  if (!jid) return;
+
+  const journey = JOURNEYS[jid];
+  const stops = orderedStops(jid);
+  const [title, subtitle] = splitName(journey.name);
+  const stop = stops[state.step];
+  const story = stop && stopStory(jid, stop.locationId);
+  const others = [...state.activeJourneys].filter(id => id !== jid);
+  player.style.setProperty('--journey', journey.color);
+  player.innerHTML = `
+    <div class="player-head">
+      <div class="player-title">${title}${!stop && subtitle ? `<small>${subtitle}</small>` : ''}</div>
+      <button class="player-icon-btn" data-act="share">שיתוף</button>
+      <button class="player-icon-btn" data-act="close" aria-label="סגירת המסע">✕</button>
+    </div>
+    <div class="player-stop">
+      ${stop ? `
+        <div class="player-stop-name">${LOCATIONS[stop.locationId].name}${story ? ` · ${story.chapter.book} ${toHebrewNumeral(story.chapter.num)}` : ''}</div>
+        ${story ? `<div class="player-stop-text">${story.appearance.summary}</div>` : ''}
+        <button class="player-more" data-act="place">עוד על המקום</button>
+      ` : `<div class="player-stop-text">${stops.map(s => LOCATIONS[s.locationId].name).join(' ← ')}</div>`}
+    </div>
+    <div class="player-nav">
+      ${stop ? `
+        <button class="player-btn quiet" data-act="prev">הקודם</button>
+        <div class="player-dots" aria-label="תחנה ${state.step + 1} מתוך ${stops.length}">${stops.map((_, i) => `<i class="${i <= state.step ? 'done' : ''}"></i>`).join('')}</div>
+        <button class="player-btn" data-act="next">${state.step === stops.length - 1 ? 'סיום' : 'הבא'}</button>
+      ` : '<button class="player-btn" data-act="next">יוצאים לדרך</button>'}
+    </div>
+    ${others.length ? `<div class="player-others">${others.map(id =>
+      `<button class="player-other" data-focus="${id}" style="--journey:${JOURNEYS[id].color}">${splitName(JOURNEYS[id].name)[0]}</button>`).join('')}</div>` : ''}`;
+
+  const actions = {
+    share: () => shareLink({ journey: jid }, journey.name),
+    close: () => toggleJourney(jid),
+    place: () => selectLocation(stop.locationId),
+    prev: () => goToStop(state.step - 1),
+    next: () => goToStop(state.step === stops.length - 1 ? -1 : state.step + 1),
+  };
+  player.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', actions[b.dataset.act]));
+  player.querySelectorAll('[data-focus]').forEach(b => b.addEventListener('click', () => {
+    state.focusJourney = b.dataset.focus;
+    goToStop(-1);
+  }));
+  document.getElementById('map').style.setProperty('--player-height', `${player.offsetHeight}px`);
+}
+
+// index -1 returns to the overview of the whole route
+function goToStop(index) {
+  state.step = index;
+  if (state.placePanelOpen) closePlace();
+  renderJourneys();
+  const stop = orderedStops(state.focusJourney)[index];
+  if (stop) flyToVisible(LOCATIONS[stop.locationId].coords, Math.max(map.getZoom(), 10.5));
+  else fitJourney(state.focusJourney);
 }
 
 /* =============================================================
@@ -1595,7 +1863,8 @@ function renderJourneyLegend() {
    ============================================================= */
 function selectLocation(locId) {
   const wasOpen = state.placePanelOpen;
-  if (locId !== state.selectedLocationId) {
+  const previous = state.selectedLocationId;
+  if (locId !== previous) {
     // One chapter: show it. Several: start as a short list.
     const chapters = chaptersForLocation(locId);
     state.openCards = new Set(chapters.length === 1 ? [chapters[0].chapterId] : []);
@@ -1607,7 +1876,8 @@ function selectLocation(locId) {
 
   renderPlacePanel();
   document.querySelector('.place-panel-body').scrollTop = 0;
-  renderPins(); // re-render to highlight active pin
+  if (previous) refreshPin(previous);
+  refreshPin(locId);
   flyToVisible(LOCATIONS[locId].coords, Math.max(map.getZoom(), 11));
   syncUrl(!wasOpen);
 }
@@ -1619,17 +1889,13 @@ function renderPlacePanel() {
   const relatedJourneys = journeysForLocation(locId);
   const cat = CATEGORIES[loc.category];
 
-  const sorted = chapters.sort((a, b) => {
-    const orderA = BOOK_ORDER[a.chapter.book] ?? 99;
-    const orderB = BOOK_ORDER[b.chapter.book] ?? 99;
-    if (orderA !== orderB) return orderA - orderB;
-    return a.chapter.num - b.chapter.num;
-  });
+  const sorted = chapters.sort(byBookAndChapter);
 
-  const chaptersHtml = sorted.map(({ chapterId, chapter, appearance }) => `
+  const chaptersHtml = sorted.map(({ chapterId, chapter, appearance }, i) => `
+    ${chapter.book !== sorted[i - 1]?.chapter.book ? `<div class="book-heading">${chapter.book}</div>` : ''}
     <div class="chapter-card ${state.openCards.has(chapterId) ? 'open' : ''}">
       <button class="chapter-card-header" data-card="${chapterId}" aria-expanded="${state.openCards.has(chapterId)}">
-        <span class="chapter-tag">${chapter.book} פרק ${toHebrewNumeral(chapter.num)}</span>
+        <span class="chapter-tag">פרק ${toHebrewNumeral(chapter.num)}</span>
         <span class="chapter-card-title">${chapter.title}</span>
         <span class="chapter-card-chevron">▼</span>
       </button>
@@ -1649,7 +1915,7 @@ function renderPlacePanel() {
           </div>
         ` : ''}
         <button class="read-chapter-btn" data-book="${chapter.book}" data-chapter="${chapter.num}">
-          📖 קרא פרק מלא
+          לקריאת הפרק המלא
         </button>
       </div>
     </div>
@@ -1731,9 +1997,10 @@ function renderPlacePanel() {
 function hidePlace() {
   state.placePanelOpen = false;
   state.nearbyOpen = false;
+  const previous = state.selectedLocationId;
   state.selectedLocationId = null;
   document.getElementById('place-panel').classList.remove('open');
-  renderPins();
+  if (previous) refreshPin(previous);
 }
 
 function closePlace() {
@@ -1741,21 +2008,20 @@ function closePlace() {
   leaveLayer();
 }
 
-function openDrawer(scrollToJourneys) {
+function openDrawer(view, character = null) {
   if (isMobile() && state.placePanelOpen) closePlace();
   state.drawerOpen = true;
+  state.drawerView = view;
+  state.journeyCharacter = character;
+  renderDrawer();
   document.getElementById('drawer').classList.add('open');
-  // Scroll the list only: scrollIntoView would also shift the whole page
-  const body = document.getElementById('drawer-body');
-  body.scrollTop = 0;
-  if (scrollToJourneys) {
-    body.scrollTop = document.getElementById('journeys-section').getBoundingClientRect().top - body.getBoundingClientRect().top;
-  }
+  document.getElementById('drawer-body').scrollTop = 0;
 }
 
 function closeDrawer() {
   state.drawerOpen = false;
   document.getElementById('drawer').classList.remove('open');
+  document.querySelectorAll('.topbar-btn').forEach(b => b.classList.remove('active'));
 }
 
 /* =============================================================
@@ -1794,6 +2060,8 @@ function applyUrl(includeJourneys) {
   if (includeJourneys) {
     const wanted = (params.get('journey') || '').split(',').filter(id => Object.hasOwn(JOURNEYS, id));
     state.activeJourneys = new Set(wanted);
+    state.focusJourney = wanted[0] || null;
+    state.step = -1;
     renderJourneys();
     renderDrawer();
     updateFilterBadge();
@@ -1832,6 +2100,41 @@ async function shareLink(target, title) {
    DRAWER (filter panel)
    ============================================================= */
 function renderDrawer() {
+  const journeysView = state.drawerView === 'journeys';
+  document.getElementById('drawer-title').textContent = journeysView ? 'מסעות' : 'סינון המפה';
+  document.getElementById('journeys-btn').classList.toggle('active', state.drawerOpen && journeysView);
+  document.getElementById('filter-btn').classList.toggle('active', state.drawerOpen && !journeysView);
+  if (journeysView) renderJourneyList(); else renderFilters();
+}
+
+function renderJourneyList() {
+  const body = document.getElementById('drawer-body');
+  const who = state.journeyCharacter;
+  const list = Object.entries(JOURNEYS)
+    .filter(([, j]) => !who || j.characters.includes(who))
+    .map(([id, journey]) => ({ id, journey, chapter: CHAPTERS[journey.chapterId] }))
+    .sort(byBookAndChapter);
+
+  body.innerHTML = `
+    <div class="filter-section">
+      ${who ? `<div class="filter-section-title"><span>המסעות של ${CHARACTERS[who].name}</span><button class="filter-clear" data-action="all-journeys">כל המסעות</button></div>` : ''}
+      ${list.map(({ id, journey, chapter }, i) => {
+        const [title, subtitle] = splitName(journey.name);
+        const active = state.activeJourneys.has(id);
+        return `
+          ${chapter.book !== list[i - 1]?.chapter.book ? `<div class="book-heading">${chapter.book}</div>` : ''}
+          <button class="journey-item ${active ? 'active' : ''}" data-journey="${id}" aria-pressed="${active}" style="--journey:${journey.color}">
+            <div class="journey-item-name">${title}</div>
+            ${subtitle ? `<div class="journey-item-sub">${subtitle}</div>` : ''}
+            <div class="journey-item-meta">${journey.characters.map(c => CHARACTERS[c].name).join(' · ')} · ${journey.stops.length} תחנות${active ? ' · מוצג במפה' : ''}</div>
+          </button>`;
+      }).join('') || '<div class="player-stop-text">עוד אין מסעות לדמות הזו.</div>'}
+    </div>`;
+  body.querySelectorAll('[data-journey]').forEach(el => el.addEventListener('click', () => toggleJourney(el.dataset.journey)));
+  body.querySelectorAll('[data-action="all-journeys"]').forEach(el => el.addEventListener('click', () => openDrawer('journeys')));
+}
+
+function renderFilters() {
   const body = document.getElementById('drawer-body');
 
   // Count locations per category
@@ -1870,39 +2173,6 @@ function renderDrawer() {
     `;
   }).join('');
 
-  const JOURNEY_BOOK_ORDER = ['שופטים', 'שמואל א', 'שמואל ב', 'מלכים א', 'מלכים ב'];
-  function journeyBook(journey) {
-    const id = journey.chapterId || '';
-    if (id.startsWith('shoftim'))     return 'שופטים';
-    if (id.startsWith('shmuel-a'))    return 'שמואל א';
-    if (id.startsWith('shmuel-b'))    return 'שמואל ב';
-    if (id.startsWith('melachim-a'))  return 'מלכים א';
-    if (id.startsWith('melachim-b') || id.startsWith('mb')) return 'מלכים ב';
-    return 'אחר';
-  }
-  const journeyGroups = {};
-  Object.entries(JOURNEYS).forEach(([id, journey]) => {
-    const book = journeyBook(journey);
-    if (!journeyGroups[book]) journeyGroups[book] = [];
-    journeyGroups[book].push({ id, journey });
-  });
-  const journeysHtml = JOURNEY_BOOK_ORDER
-    .filter(book => journeyGroups[book])
-    .map((book, bookIdx) => {
-      const items = journeyGroups[book].map(({ id, journey }) => {
-        const active = state.activeJourneys.has(id);
-        return `
-          <div class="journey-toggle ${active ? 'active' : ''}" data-journey="${id}">
-            <div class="journey-color" style="background:${journey.color}"></div>
-            <div class="journey-name">${journey.name}</div>
-            <div class="journey-meta">${journey.stops.length} תחנות</div>
-            ${active ? '<span style="color:var(--gold);font-weight:700">✓</span>' : ''}
-          </div>
-        `;
-      }).join('');
-      return `<div class="journey-book-header${bookIdx === 0 ? ' first' : ''}">${book}</div>${items}`;
-    }).join('');
-
   body.innerHTML = `
     <div class="filter-section">
       <div class="filter-section-title">
@@ -1917,13 +2187,6 @@ function renderDrawer() {
         ${state.bookFilters.size < getBookList().length ? `<button class="filter-clear" data-action="all-books">הצג הכל</button>` : ''}
       </div>
       <div class="check-list">${booksHtml}</div>
-    </div>
-    <div class="filter-section" id="journeys-section">
-      <div class="filter-section-title">
-        <span>מסעות</span>
-        ${state.activeJourneys.size ? `<button class="filter-clear" data-action="clear-journeys">נקה</button>` : ''}
-      </div>
-      <div>${journeysHtml}</div>
     </div>
   `;
 
@@ -1956,18 +2219,6 @@ function renderDrawer() {
       updateFilterBadge();
     });
   });
-  body.querySelectorAll('[data-journey]').forEach(el => {
-    el.addEventListener('click', () => toggleJourney(el.dataset.journey));
-  });
-  body.querySelectorAll('[data-action="clear-journeys"]').forEach(el => {
-    el.addEventListener('click', () => {
-      state.activeJourneys.clear();
-      renderDrawer();
-      renderJourneys();
-      syncUrl(false);
-      updateFilterBadge();
-    });
-  });
   body.querySelectorAll('[data-action="all-cats"]').forEach(el => {
     el.addEventListener('click', () => {
       state.categoryFilters = new Set(Object.keys(CATEGORIES));
@@ -1981,8 +2232,8 @@ function renderDrawer() {
 function fitJourney(jid) {
   const coords = JOURNEYS[jid].stops.map(s => LOCATIONS[s.locationId].coords);
   map.fitBounds(L.latLngBounds(coords), {
-    paddingTopLeft: [state.placePanelOpen && !isMobile() ? 450 : 60, 120],
-    paddingBottomRight: [50, 130],
+    paddingTopLeft: [state.placePanelOpen && !isMobile() ? 450 : 60, 125],
+    paddingBottomRight: [isMobile() ? 40 : 400, isMobile() ? document.getElementById('journey-player').offsetHeight + 30 : 50],
     maxZoom: 11,
   });
 }
@@ -1991,6 +2242,10 @@ function toggleJourney(jid) {
   const turningOn = !state.activeJourneys.has(jid);
   if (turningOn) state.activeJourneys.add(jid);
   else state.activeJourneys.delete(jid);
+  if (turningOn || state.focusJourney === jid) {
+    state.focusJourney = turningOn ? jid : [...state.activeJourneys].pop() || null;
+    state.step = -1;
+  }
   if (turningOn && isMobile()) closeDrawer();
   renderJourneys();
   renderDrawer();
@@ -2002,8 +2257,7 @@ function toggleJourney(jid) {
 
 function updateFilterBadge() {
   const badge = document.getElementById('filter-badge');
-  const total = state.activeJourneys.size +
-                (Object.keys(CATEGORIES).length - state.categoryFilters.size) +
+  const total = (Object.keys(CATEGORIES).length - state.categoryFilters.size) +
                 (getBookList().length - state.bookFilters.size);
   if (total > 0) {
     badge.style.display = 'inline-block';
@@ -2030,7 +2284,7 @@ function setupSearch() {
       }
     });
     Object.entries(CHAPTERS).forEach(([id, c]) => {
-      if (`${c.book} ${c.num} ${c.title}`.includes(q)) {
+      if (`${c.book} ${c.num} ${c.book} ${toHebrewNumeral(c.num)} ${c.book} פרק ${toHebrewNumeral(c.num)} ${c.title}`.includes(q)) {
         found.push({ kind: 'chapter', id, name: c.title, meta: `${c.book} פרק ${toHebrewNumeral(c.num)}`, color: '#a83a2c' });
       }
     });
@@ -2042,7 +2296,10 @@ function setupSearch() {
     if (!found.length) {
       results.innerHTML = `<div class="search-result"><span style="color:#888">לא נמצאו תוצאות</span></div>`;
     } else {
-      results.innerHTML = found.slice(0, 8).map(r => `
+      // Characters and places first: chapter titles mention them too and would crowd them out
+      const kinds = ['character', 'location', 'chapter'];
+      found.sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
+      results.innerHTML = found.slice(0, 12).map(r => `
         <div class="search-result" data-kind="${r.kind}" data-id="${r.id}">
           <div class="search-result-dot" style="background:${r.color}"></div>
           <div class="search-result-name">${r.name}</div>
@@ -2059,9 +2316,7 @@ function setupSearch() {
     if (item.dataset.kind === 'location') {
       selectLocation(item.dataset.id);
     } else if (item.dataset.kind === 'character') {
-      state.expandedCharacter = item.dataset.id;
-      renderDrawer();
-      openDrawer(true);
+      openDrawer('journeys', item.dataset.id);
     } else if (item.dataset.kind === 'chapter') {
       // Find a location in this chapter and focus there
       const ch = CHAPTERS[item.dataset.id];
@@ -2151,7 +2406,7 @@ function renderTextReader() {
 
   body.innerHTML = verses.map((v, i) => `
     <div class="text-verse">
-      <span class="text-verse-num">${i + 1}</span>
+      <span class="text-verse-num">${toHebrewNumeral(i + 1)}</span>
       <span class="text-verse-text">${formatVerse(v)}</span>
     </div>
   `).join('');
@@ -2170,9 +2425,11 @@ document.getElementById('text-reader-next').addEventListener('click', () => {
 });
 
 document.getElementById('filter-btn').addEventListener('click', () => {
-  if (state.drawerOpen) closeDrawer(); else openDrawer(false);
+  if (state.drawerOpen && state.drawerView === 'filters') closeDrawer(); else openDrawer('filters');
 });
-document.getElementById('journeys-btn').addEventListener('click', () => openDrawer(true));
+document.getElementById('journeys-btn').addEventListener('click', () => {
+  if (state.drawerOpen && state.drawerView === 'journeys') closeDrawer(); else openDrawer('journeys');
+});
 document.getElementById('drawer-close').addEventListener('click', closeDrawer);
 
 /* =============================================================
@@ -2237,6 +2494,7 @@ function showNearby() {
     .sort((a, b) => a.m - b.m)
     .slice(0, 12);
   const wasOpen = state.placePanelOpen;
+  const previous = state.selectedLocationId;
   state.selectedLocationId = null;
   state.placePanelOpen = true;
   state.nearbyOpen = true;
@@ -2258,7 +2516,7 @@ function showNearby() {
   document.getElementById('place-panel').classList.add('open');
   document.getElementById('place-close').addEventListener('click', closePlace);
   document.querySelectorAll('.nearby-item').forEach(b => b.addEventListener('click', () => selectLocation(b.dataset.loc)));
-  renderPins();
+  if (previous) refreshPin(previous);
   syncUrl(!wasOpen);
 }
 document.getElementById('nearby-chip').addEventListener('click', showNearby);
