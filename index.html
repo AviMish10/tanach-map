@@ -579,6 +579,41 @@
   .place-panel-body::-webkit-scrollbar { width: 6px; }
   .place-panel-body::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
 
+  /* Story / findings tabs, shown only where there are findings */
+  .place-tabs { display: flex; margin: -6px 16px 8px; border-bottom: 2px solid var(--cream-2); }
+  .place-tab {
+    flex: 1;
+    min-height: 44px;
+    margin-bottom: -2px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--ink-light);
+    font: 700 16px 'Frank Ruhl Libre', serif;
+    cursor: pointer;
+  }
+  .place-tab[aria-selected="true"] { color: var(--emerald-dark); border-bottom-color: var(--gold); }
+
+  .finding { margin: 12px 16px; background: white; border: 1px solid var(--cream-2); border-radius: 10px; overflow: hidden; }
+  .finding-image { display: block; width: 100%; padding: 0; background: var(--cream-2); border: none; cursor: zoom-in; }
+  .finding-image img { display: block; width: 100%; height: 190px; object-fit: cover; }
+  .finding.no-image .finding-image, .finding.no-image .finding-credit { display: none; }
+  .finding-credit { padding: 5px 14px 0; font-size: 11px; line-height: 1.4; color: var(--ink-light); }
+  .finding-credit a { color: inherit; }
+  .finding-body { padding: 8px 14px 12px; }
+  .finding-title { font: 700 18px/1.25 'Frank Ruhl Libre', serif; color: var(--ink); }
+  .finding-facts { margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--burgundy); }
+  .finding-text { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+  .finding-debate { margin-top: 8px; padding: 7px 11px; background: var(--cream); border-right: 3px solid var(--gold); font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+  .finding-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+  .finding-links a { padding: 4px 0; font-size: 13px; font-weight: 700; color: var(--emerald); text-underline-offset: 3px; }
+
+  .image-viewer { width: 100%; max-width: 1100px; max-height: 100%; margin: auto; padding: 12px; background: none; border: none; color: white; text-align: center; }
+  .image-viewer::backdrop { background: rgba(30, 22, 10, 0.88); }
+  .image-viewer img { max-width: 100%; max-height: 78vh; border-radius: 8px; }
+  .image-viewer p { margin: 8px 0; font: 700 17px 'Frank Ruhl Libre', serif; }
+  .image-viewer .place-action { min-height: 40px; }
+
   .chapter-card {
     margin: 8px 16px;
     background: var(--cream);
@@ -925,6 +960,17 @@
     font-size: calc(var(--size) * 0.44);
     line-height: 1;
   }
+  /* Gold dot: this place has archaeological findings */
+  .pin-finds {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid #fffaf0;
+  }
   .pin-label {
     position: absolute;
     top: 100%;
@@ -1238,6 +1284,12 @@
   <!-- Walks through the active journey, stop by stop -->
   <section class="journey-player" id="journey-player" aria-label="מסע"></section>
 
+  <dialog class="image-viewer" id="image-viewer" aria-label="תמונה מוגדלת">
+    <img id="image-viewer-img" alt="">
+    <p id="image-viewer-title"></p>
+    <form method="dialog"><button class="place-action">סגירה</button></form>
+  </dialog>
+
   <!-- Appears once the user's position is known -->
   <button class="nearby-chip" id="nearby-chip">מה יש לידי?</button>
 </div>
@@ -1247,6 +1299,7 @@
 <script src="data/categories.js"></script>
 <script src="data/locations.js"></script>
 <script src="data/dead-sea.js"></script>
+<script src="data/findings.js"></script>
 <script src="data/characters.js"></script>
 <script src="data/chapters/mb-2.js"></script>
 <script src="data/chapters/shoftim-1.js"></script>
@@ -1393,6 +1446,8 @@ const state = {
   drawerOpen: false,
   placePanelOpen: false,
   nearbyOpen: false,
+  placeTab: 'story', // or 'finds'
+  findingsOnly: false,
   openCards: new Set(), // chapter ids expanded in the place panel
 };
 
@@ -1679,6 +1734,7 @@ function makePinIcon(locId) {
         <div class="pin-shape pin-${loc.category}">
           <span class="pin-symbol">${CATEGORIES[loc.category].symbol}</span>
         </div>
+        ${FINDINGS[locId] ? '<span class="pin-finds"></span>' : ''}
         <div class="pin-label">${loc.name}</div>
       </div>
     `,
@@ -1698,6 +1754,7 @@ function renderPins() {
     if (onJourney.has(locId)) return;
     if (!state.categoryFilters.has(loc.category)) return;
     if (!locationMatchesBookFilter(locId)) return;
+    if (state.findingsOnly && !FINDINGS[locId]) return;
     const marker = L.marker(loc.coords, { icon: makePinIcon(locId), title: loc.name });
     marker.on('click', () => selectLocation(locId));
     markers[locId] = marker;
@@ -1891,6 +1948,7 @@ function selectLocation(locId) {
     // One chapter: show it. Several: start as a short list.
     const chapters = chaptersForLocation(locId);
     state.openCards = new Set(chapters.length === 1 ? [chapters[0].chapterId] : []);
+    state.placeTab = !chapters.length && FINDINGS[locId] ? 'finds' : 'story';
   }
   state.selectedLocationId = locId;
   state.placePanelOpen = true;
@@ -1904,6 +1962,27 @@ function selectLocation(locId) {
   flyToVisible(LOCATIONS[locId].coords, Math.max(map.getZoom(), 11));
   syncUrl(!wasOpen);
 }
+
+function findingHtml({ title, period, where, text, debate, links, image }, i) {
+  const link = (url, label) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
+  return `
+    <article class="finding">
+      ${image ? `
+        <button class="finding-image" data-image="${i}" aria-label="הגדלת התמונה: ${title}"><img src="${image.src}" alt="${image.alt}" loading="lazy" onerror="this.closest('.finding').classList.add('no-image')"></button>
+        <div class="finding-credit">צילום: ${image.author} · ${link(image.source, 'Wikimedia Commons')} · ${link(image.licenseUrl, image.license)}</div>` : ''}
+      <div class="finding-body">
+        <div class="finding-title">${title}</div>
+        <div class="finding-facts">${period}${where ? ` · ${where}` : ''}</div>
+        <div class="finding-text">${text}</div>
+        ${debate ? `<div class="finding-debate">${debate}</div>` : ''}
+        <div class="finding-links">${links.map(l => link(l.url, l.label)).join('')}</div>
+      </div>
+    </article>`;
+}
+
+document.getElementById('image-viewer').addEventListener('click', e => {
+  if (e.target === e.currentTarget) e.currentTarget.close(); // a tap outside the picture
+});
 
 function renderPlacePanel() {
   const locId = state.selectedLocationId;
@@ -1970,6 +2049,16 @@ function renderPlacePanel() {
       <div class="chapter-card-body journey-group">${journeyCards}</div>
     </div>`;
 
+  const finds = FINDINGS[locId];
+  const showFinds = finds && state.placeTab === 'finds';
+  const tab = (id, label) => `<button class="place-tab" role="tab" data-tab="${id}" aria-selected="${state.placeTab === id}">${label}</button>`;
+  // A place can point at chapters whose lesson isn't on the map yet
+  const pendingHtml = !loc.upcoming ? '' : `
+    <div class="finding"><div class="finding-body">
+      <div class="finding-text">${loc.upcoming.text}</div>
+      <button class="read-chapter-btn" data-book="${loc.upcoming.book}" data-chapter="${loc.upcoming.chapter}">לקריאת הפרק המלא</button>
+    </div></div>`;
+
   document.getElementById('place-panel-content').innerHTML = `
     <div class="place-panel-header">
       <button class="place-panel-close" id="place-close" aria-label="סגירה">×</button>
@@ -1983,15 +2072,33 @@ function renderPlacePanel() {
       </div>
     </div>
     <div class="place-panel-body">
+      ${finds ? `<div class="place-tabs" role="tablist">${tab('story', 'הסיפור')}${tab('finds', 'ממצאים')}</div>` : ''}
+      ${showFinds ? finds.map(findingHtml).join('') : `
       ${journeysHtml}
-      ${chaptersHtml || '<div style="padding:20px;text-align:center;color:var(--ink-light);font-size:13px">עוד לא נטען חומר על מקום זה</div>'}
+      ${chaptersHtml || pendingHtml || '<div style="padding:20px;text-align:center;color:var(--ink-light);font-size:13px">עוד לא נטען חומר על מקום זה</div>'}`}
     </div>
   `;
 
   document.getElementById('place-panel').classList.add('open');
   document.getElementById('place-close').addEventListener('click', closePlace);
 
-  document.getElementById('place-share').addEventListener('click', () => shareLink({ place: locId }, loc.name));
+  document.getElementById('place-share').addEventListener('click', () => shareLink({ place: locId, ...(showFinds && { tab: 'finds' }) }, loc.name));
+
+  document.querySelectorAll('#place-panel [data-tab]').forEach(btn => btn.addEventListener('click', () => {
+    state.placeTab = btn.dataset.tab;
+    renderPlacePanel();
+    document.querySelector('.place-panel-body').scrollTop = 0;
+    document.querySelector(`#place-panel [data-tab="${state.placeTab}"]`).focus();
+    syncUrl(false);
+  }));
+  document.querySelectorAll('#place-panel [data-image]').forEach(btn => btn.addEventListener('click', () => {
+    const { image, title } = finds[btn.dataset.image];
+    const img = document.getElementById('image-viewer-img');
+    img.src = image.src;
+    img.alt = image.alt;
+    document.getElementById('image-viewer-title').textContent = title;
+    document.getElementById('image-viewer').showModal();
+  }));
 
   document.querySelectorAll('#place-panel [data-card]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2055,7 +2162,10 @@ function closeDrawer() {
    ============================================================= */
 function currentHash() {
   const parts = [];
-  if (state.selectedLocationId) parts.push(`place=${state.selectedLocationId}`);
+  if (state.selectedLocationId) {
+    parts.push(`place=${state.selectedLocationId}`);
+    if (FINDINGS[state.selectedLocationId] && state.placeTab === 'finds') parts.push('tab=finds');
+  }
   if (state.activeJourneys.size) parts.push(`journey=${[...state.activeJourneys].join(',')}`);
   if (state.readerOpen) parts.push(`read=${readerState.bookKey}.${readerState.chapter}`);
   return parts.length ? '#' + parts.join('&') : '';
@@ -2094,6 +2204,8 @@ function applyUrl(includeJourneys) {
   const place = params.get('place');
   if (place && Object.hasOwn(LOCATIONS, place)) {
     if (place !== state.selectedLocationId) selectLocation(place);
+    const tab = params.get('tab') === 'finds' && FINDINGS[place] ? 'finds' : state.placeTab;
+    if (tab !== state.placeTab) { state.placeTab = tab; renderPlacePanel(); }
   } else if (state.placePanelOpen) hidePlace();
 
   const [bookKey, num] = (params.get('read') || '').split('.');
@@ -2109,8 +2221,8 @@ function applyUrl(includeJourneys) {
 window.addEventListener('popstate', e => applyUrl(!e.state)); // no state = a link was typed or pasted
 
 async function shareLink(target, title) {
-  const [key, id] = Object.entries(target)[0];
-  const url = `${location.origin === 'null' ? 'file://' : location.origin}${location.pathname}#${key}=${id}`;
+  const hash = Object.entries(target).map(([key, id]) => `${key}=${id}`).join('&');
+  const url = `${location.origin === 'null' ? 'file://' : location.origin}${location.pathname}#${hash}`;
   if (navigator.share) {
     try { await navigator.share({ title: `${title} · אטלס התנ"ך`, url }); return; }
     catch (e) { if (e.name === 'AbortError') return; }
@@ -2198,6 +2310,13 @@ function renderFilters() {
 
   body.innerHTML = `
     <div class="filter-section">
+      <div class="check-item ${state.findingsOnly ? 'checked' : ''}" data-finds>
+        <div class="check-box"></div>
+        <div>רק מקומות עם ממצאים ארכאולוגיים</div>
+        <div class="check-count">${Object.keys(FINDINGS).length}</div>
+      </div>
+    </div>
+    <div class="filter-section">
       <div class="filter-section-title">
         <span>קטגוריות מקומות</span>
         <button class="filter-clear" data-action="all-cats">הצג הכל</button>
@@ -2242,6 +2361,12 @@ function renderFilters() {
       updateFilterBadge();
     });
   });
+  body.querySelector('[data-finds]').addEventListener('click', () => {
+    state.findingsOnly = !state.findingsOnly;
+    renderPins();
+    renderDrawer();
+    updateFilterBadge();
+  });
   body.querySelectorAll('[data-action="all-cats"]').forEach(el => {
     el.addEventListener('click', () => {
       state.categoryFilters = new Set(Object.keys(CATEGORIES));
@@ -2280,7 +2405,7 @@ function toggleJourney(jid) {
 
 function updateFilterBadge() {
   const badge = document.getElementById('filter-badge');
-  const total = (Object.keys(CATEGORIES).length - state.categoryFilters.size) +
+  const total = +state.findingsOnly + (Object.keys(CATEGORIES).length - state.categoryFilters.size) +
                 (getBookList().length - state.bookFilters.size);
   if (total > 0) {
     badge.style.display = 'inline-block';

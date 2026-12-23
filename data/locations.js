@@ -142,6 +142,8 @@ window.LOCATIONS = {
   'egypt':         { name: 'מצרים',               altName: 'ממלכת פרעה, עיר שישק, צפון אפריקה',            coords: [30.062, 31.249],  category: 'foreign' },
   'tirzah':        { name: 'תרצה',                altName: 'תל פארה הצפוני, בקעת תרצה, נחל פרעה (ואדי פארא)', coords: [32.178, 35.340],  category: 'city' },
   'ramah':         { name: 'רמה',                 altName: 'תל א-ראם, נחלת בנימין, ציר ירושלים-שכם',          coords: [31.8947, 35.2333], category: 'city' },
+  'lachish':         { name: 'לכיש',                altName: 'תל לכיש, שפלת יהודה',            coords: [31.5650, 34.8487], category: 'city',
+                       upcoming: { book: 'מלכים ב', chapter: 18, text: 'לכיש הייתה מן הערים הבצורות החשובות ביהודה. סיפור מסע סנחריב, שבו נכבשה, מסופר במלכים ב י״ח–י״ט. השיעור על הפרקים האלה עוד לא נוסף למפה.' } },
   'maresha':       { name: 'מרשה',                altName: 'תל מרשה, תל סנדחנה, שפלת יהודה, נחל גוברין',       coords: [31.5973, 34.8978], category: 'city' },
   'iyon':          { name: 'עיון',                altName: 'עמק איון, מרג\' עיון, גליל עליון, ליד הליטאני',    coords: [33.318, 35.562],  category: 'city' },
   'gibbethon':     { name: 'גבתון',               altName: 'תל מלאת, עיר פלשתים, גבול שפלה-שפלה',              coords: [31.882, 34.952],  category: 'city' },
