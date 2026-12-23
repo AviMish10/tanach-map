@@ -2,6 +2,8 @@
 
 > Handoff document for Claude Code. Read this first in any new session before doing anything else.
 
+**Core goal:** traveling with the Tanach in hand and seeing what happened in the area you're in. Features that don't serve that goal get in the way, so keep suggestions and new features focused on it.
+
 ## What this project is
 
 A personal interactive map of biblical locations in Israel, in Hebrew, designed for hikers and travelers. User opens the map, taps a location, sees which Tanach chapters mention it with short insights from the תנ"ך ישראלי lesson series.
