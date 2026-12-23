@@ -1246,6 +1246,7 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="data/categories.js"></script>
 <script src="data/locations.js"></script>
+<script src="data/dead-sea.js"></script>
 <script src="data/characters.js"></script>
 <script src="data/chapters/mb-2.js"></script>
 <script src="data/chapters/shoftim-1.js"></script>
@@ -1446,10 +1447,6 @@ function rampColor(ramp, h) {
 }
 
 function isWater(h, lat, lng) {
-  // ים המלח at about its ancient level: higher than today, with the southern basin filled
-  // (the looser limit in the south hides today's evaporation-pond walls)
-  if (h < (lat < 31.25 ? -383 : -389) && lat < 31.785 && lng > 35.33
-      && lat > 31.04 + 10 * Math.min(0.05, Math.abs(lng - 35.44)) ** 2) return true;
   if (h < -209 && lat > 32.705 && lat < 32.91 && lng > 35.5 && lng < 35.66) return true; // כינרת
   if (h > 0) return false;
   // Open sea is at or below 0, but so are dry valleys: the Jordan, the Arava, Qattara
@@ -1458,7 +1455,27 @@ function isWater(h, lat, lng) {
   return lng < 35.25 || (lat > 33.2 && lng < 36.3);
 }
 
+// Coverage of ים המלח in one tile, 0-255 per pixel, or null where the tile is elsewhere.
+// It comes from a traced outline: the height data predates today's lower water level.
+const DEAD_SEA_BOUNDS = L.latLngBounds(DEAD_SEA.flat());
+function deadSeaMask(size, { x, y, z }) {
+  const toTile = ([lat, lng]) => map.project([lat, lng], z).subtract([x * size, y * size]);
+  const nw = toTile([DEAD_SEA_BOUNDS.getNorth(), DEAD_SEA_BOUNDS.getWest()]);
+  const se = toTile([DEAD_SEA_BOUNDS.getSouth(), DEAD_SEA_BOUNDS.getEast()]);
+  if (nw.x > size || nw.y > size || se.x < 0 || se.y < 0) return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  DEAD_SEA.forEach(ring => {
+    ctx.beginPath();
+    ring.map(toTile).forEach(p => ctx.lineTo(p.x, p.y));
+    ctx.fill();
+  });
+  return ctx.getImageData(0, 0, size, size).data.filter((_, i) => i % 4 === 3);
+}
+
 function paintRelief(data, size, { x, y, z }) {
+  const deadSea = deadSeaMask(size, { x, y, z });
   const world = 2 ** z;
   const height = new Float32Array(size * size);
   for (let i = 0; i < height.length; i++) {
@@ -1484,6 +1501,8 @@ function paintRelief(data, size, { x, y, z }) {
         const shade = Math.min(1.13, Math.max(0.55, 0.45 + 0.55 * light));
         const g = rampColor(GREEN_RAMP, h), a = rampColor(ARID_RAMP, h);
         rgb = g.map((v, k) => (a[k] + (v - a[k]) * fertile) * shade);
+        const wet = deadSea ? deadSea[i] / 255 : 0;
+        if (wet) rgb = rgb.map((v, k) => v + ([169, 198, 201][k] - v) * wet);
       }
       data[i * 4] = rgb[0]; data[i * 4 + 1] = rgb[1]; data[i * 4 + 2] = rgb[2]; data[i * 4 + 3] = 255;
     }
@@ -1491,7 +1510,7 @@ function paintRelief(data, size, { x, y, z }) {
 }
 
 const atlasLayer = new AtlasLayer({
-  attribution: 'תבליט: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Tilezen, SRTM, GMTED2010, ETOPO1</a>',
+  attribution: 'תבליט: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Tilezen, SRTM, GMTED2010, ETOPO1</a> · Copernicus Sentinel 2026',
   maxNativeZoom: 13,
   maxZoom: 20,
 });
